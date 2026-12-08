@@ -448,11 +448,13 @@ export const rejectManualPayment = async (req, res) => {
 // --------------------------------------------------
 // TENANT: PAYMENT HISTORY
 // --------------------------------------------------
+
 export const getPaymentHistory = async (req, res) => {
   try {
     const payments = await Payment.find({
       tenant: req.user.id,
     })
+      .populate("tenant", "name email")
       .populate("property", "title")
       .populate("landlord", "name")
       .sort({
