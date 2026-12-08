@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   UserRound,
+  ReceiptText,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -21,28 +22,38 @@ const Sidebar = ({ collapsed, onToggle }) => {
   const [open, setOpen] = useState(false);
 
   const menuItems = [
-    {
-      label: "Dashboard",
-      path: "/tenant",
-      icon: Home,
-      end: true,
-    },
-    {
-      label: "My Property",
-      path: "/tenant/property",
-      icon: Building2,
-    },
-    {
-      label: "Rent Status",
-      path: "/tenant/rent",
-      icon: Wallet,
-    },
-    {
-      label: "Payment History",
-      path: "/tenant/history",
-      icon: History,
-    },
-  ];
+  {
+    label: "Dashboard",
+    path: "/tenant",
+    icon: Home,
+    end: true,
+  },
+  {
+    label: "My Property",
+    path: "/tenant/property",
+    icon: Building2,
+  },
+  {
+    label: "Rent Status",
+    path: "/tenant/rent",
+    icon: Wallet,
+  },
+  {
+    label: "Pay Rent",
+    path: "/tenant/pay",
+    icon: Wallet,
+  },
+  {
+    label: "Payment History",
+    path: "/tenant/history",
+    icon: History,
+  },
+  {
+    label: "Payment Receipt",
+    path: "/tenant/receipt",
+    icon: ReceiptText,
+  },
+];
 
   const handleLogout = () => {
     logout();
