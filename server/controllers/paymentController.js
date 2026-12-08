@@ -4,6 +4,7 @@ import Payment from "../models/Payment.js";
 import User from "../models/User.js";
 import LandlordPaymentProfile from "../models/LandlordPaymentProfile.js";
 import { getUnpaidMonths } from "../utils/rent.js";
+import { encryptValue, decryptValue } from "../utils/encryption.js";
 
 // --------------------------------------------------
 // LANDLORD: GET PAYMENT PROFILE
@@ -12,17 +13,24 @@ export const getLandlordPaymentProfile = async (req, res) => {
   try {
     const profile = await LandlordPaymentProfile.findOne({
       landlord: req.user.id,
-    });
+    }).select("+accountNumber");
+
+    const responseProfile = profile
+      ? {
+          ...profile.toObject(),
+          accountNumber: decryptValue(profile.accountNumber),
+        }
+      : {
+          upiId: "",
+          accountHolderName: "",
+          bankName: "",
+          accountNumber: "",
+          ifscCode: "",
+        };
 
     res.status(200).json({
       success: true,
-      profile: profile || {
-        upiId: "",
-        accountHolderName: "",
-        bankName: "",
-        accountNumber: "",
-        ifscCode: "",
-      },
+      profile: responseProfile,
     });
   } catch (error) {
     res.status(500).json({
@@ -69,6 +77,8 @@ export const updateLandlordPaymentProfile = async (req, res) => {
       });
     }
 
+    const encryptedAccountNumber = encryptValue(accountNumber);
+
     const profile = await LandlordPaymentProfile.findOneAndUpdate(
       { landlord: req.user.id },
       {
@@ -76,7 +86,7 @@ export const updateLandlordPaymentProfile = async (req, res) => {
           upiId,
           accountHolderName,
           bankName,
-          accountNumber,
+          accountNumber: encryptedAccountNumber,
           ifscCode,
           isActive: true,
         },
@@ -87,12 +97,15 @@ export const updateLandlordPaymentProfile = async (req, res) => {
         runValidators: true,
         setDefaultsOnInsert: true,
       },
-    );
+    ).select("+accountNumber");
 
     res.status(200).json({
       success: true,
       message: "Payment details saved successfully",
-      profile,
+      profile: {
+        ...profile.toObject(),
+        accountNumber: decryptValue(profile.accountNumber),
+      },
     });
   } catch (error) {
     res.status(500).json({
@@ -132,7 +145,7 @@ export const getTenantPaymentDetails = async (req, res) => {
     const profile = await LandlordPaymentProfile.findOne({
       landlord: property.landlord,
       isActive: true,
-    }).select("upiId accountHolderName bankName accountNumber ifscCode");
+    }).select("+accountNumber upiId accountHolderName bankName ifscCode");
 
     if (!profile) {
       return res.status(404).json({
@@ -157,7 +170,7 @@ export const getTenantPaymentDetails = async (req, res) => {
         upiId: profile.upiId,
         accountHolderName: profile.accountHolderName,
         bankName: profile.bankName,
-        accountNumber: profile.accountNumber,
+        accountNumber: decryptValue(profile.accountNumber),
         ifscCode: profile.ifscCode,
       },
     });
@@ -224,7 +237,7 @@ export const submitPayment = async (req, res) => {
     const profile = await LandlordPaymentProfile.findOne({
       landlord: property.landlord,
       isActive: true,
-    });
+    }).select("+accountNumber");
 
     if (!profile) {
       return res.status(400).json({

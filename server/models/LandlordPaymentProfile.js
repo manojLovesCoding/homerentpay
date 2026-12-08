@@ -1,3 +1,4 @@
+
 import mongoose from "mongoose";
 
 const landlordPaymentProfileSchema = new mongoose.Schema(
@@ -27,10 +28,12 @@ const landlordPaymentProfileSchema = new mongoose.Schema(
       default: "",
     },
 
+    // Encrypted account number. Excluded from queries by default.
     accountNumber: {
       type: String,
       trim: true,
       default: "",
+      select: false,
     },
 
     ifscCode: {
