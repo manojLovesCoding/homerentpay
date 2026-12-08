@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
@@ -9,6 +8,7 @@ import {
   Users,
   UserCheck,
   CreditCard,
+  Wallet, // Add this
   LogOut,
   Menu,
   X,
@@ -24,13 +24,54 @@ const LandlordSidebar = ({ collapsed = false, onToggle = () => {} }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const menuItems = [
-    { label: "Dashboard", path: "", icon: LayoutDashboard, description: "Overview" },
-    { label: "Properties", path: "properties", icon: House, description: "Your listings" },
-    { label: "Add Property", path: "add-property", icon: PlusCircle, description: "Create a listing" },
-    { label: "Inquiries", path: "inquiries", icon: Mail, description: "Tenant messages" },
-    { label: "Tenants", path: "tenants", icon: Users, description: "Manage tenants" },
-    { label: "Assigned Tenants", path: "assigned-tenants", icon: UserCheck, description: "Tenant assignments" },
-    { label: "Payments", path: "payments", icon: CreditCard, description: "Rent transactions" },
+    {
+      label: "Dashboard",
+      path: "",
+      icon: LayoutDashboard,
+      description: "Overview",
+    },
+    {
+      label: "Properties",
+      path: "properties",
+      icon: House,
+      description: "Your listings",
+    },
+    {
+      label: "Add Property",
+      path: "add-property",
+      icon: PlusCircle,
+      description: "Create a listing",
+    },
+    {
+      label: "Inquiries",
+      path: "inquiries",
+      icon: Mail,
+      description: "Tenant messages",
+    },
+    {
+      label: "Tenants",
+      path: "tenants",
+      icon: Users,
+      description: "Manage tenants",
+    },
+    {
+      label: "Assigned Tenants",
+      path: "assigned-tenants",
+      icon: UserCheck,
+      description: "Tenant assignments",
+    },
+    {
+      label: "Payments",
+      path: "payments",
+      icon: CreditCard,
+      description: "Rent transactions",
+    },
+    {
+      label: "Payment Settings",
+      path: "payment-settings",
+      icon: Wallet,
+      description: "UPI & bank details",
+    },
   ];
 
   const handleLogout = () => {
@@ -54,7 +95,9 @@ const LandlordSidebar = ({ collapsed = false, onToggle = () => {} }) => {
             isCollapsed ? "justify-center px-3" : "justify-between px-4"
           }`}
         >
-          <div className={`flex min-w-0 items-center ${isCollapsed ? "justify-center" : "gap-2.5"}`}>
+          <div
+            className={`flex min-w-0 items-center ${isCollapsed ? "justify-center" : "gap-2.5"}`}
+          >
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-[#E6E3D9]">
               <img
                 src="/logo.jpg"
@@ -238,9 +281,14 @@ const LandlordSidebar = ({ collapsed = false, onToggle = () => {} }) => {
         </div>
 
         {/* FOOTER */}
-        <div className={`shrink-0 border-t border-[#E6E3D9] ${isCollapsed ? "p-2" : "px-3 py-2"}`}>
+        <div
+          className={`shrink-0 border-t border-[#E6E3D9] ${isCollapsed ? "p-2" : "px-3 py-2"}`}
+        >
           {isCollapsed ? (
-            <div className="flex justify-center" title="HomeBridge Landlord Portal">
+            <div
+              className="flex justify-center"
+              title="HomeBridge Landlord Portal"
+            >
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[10px] font-extrabold text-[#527C61] ring-1 ring-[#E6E3D9]">
                 HB
               </span>

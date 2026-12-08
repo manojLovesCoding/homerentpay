@@ -1,0 +1,17 @@
+tenant A belong to Landlord A
+tenant B belong to Landlord B
+tenant C belong to Landlord C
+
+Actual Result : tenant A made payment for Landlord A. The amount reached to Landloard A razorpay account.
+		tenant B made payment for Landlord B. The amount reached to Landloard A razorpay account.
+		tenant C made payment for Landlord C. The amount reached to Landloard A razorpay account.
+
+
+Expected Result : tenant A made payment for Landlord A. The amount should go to Landloard A razorpay account.
+		tenant B made payment for Landlord B. The amount should go to Landloard B razorpay account.
+		tenant C made payment for Landlord C. The amount should go to Landloard C razorpay account.	
+
+
+
+
+My recommendation is to start with Direct UPI + Manual Payment Verification.

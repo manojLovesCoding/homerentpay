@@ -24,8 +24,7 @@ import PropertyList from "./pages/landloard/PropertyList";
 import AddProperty from "./pages/landloard/AddProperty";
 import TenantList from "./pages/landloard/TenantList";
 import Payments from "./pages/landloard/Payments";
-import Reports from "./pages/landloard/Reports";
-import Profile from "./pages/landloard/Profile";
+import PaymentSettings from "./pages/landloard/PaymentSettings";
 
 /* Admin pages */
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -48,7 +47,7 @@ const App = () => {
   return (
     <>
       <Toaster />
-       <ScrollToTop />
+      <ScrollToTop />
       <Routes>
         {/* AUTH */}
         <Route
@@ -93,7 +92,7 @@ const App = () => {
             <Route index element={<TenantDashboard />} />
             <Route path="property" element={<PropertyDetails />} />
             <Route path="rent" element={<RentStatus />} />
-            {/* <Route path="pay" element={<PaymentPage />} /> */}
+            <Route path="pay" element={<PaymentPage />} />
             <Route path="history" element={<PaymentHistory />} />
             <Route path="receipt" element={<PaymentReceipt />} />
           </Route>
@@ -128,6 +127,7 @@ const App = () => {
 
             {/* Property Inquiries */}
             <Route path="inquiries" element={<LandlordInquiries />} />
+            <Route path="payment-settings" element={<PaymentSettings />} />
           </Route>
         </Route>
 

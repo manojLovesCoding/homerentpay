@@ -1,32 +1,27 @@
+
 import { Router } from "express";
+
 import {
-  createOrder,
-  getAdminSummary,
-  getAllPayments,
-  getLandlordSummary,
+  getLandlordPaymentProfile,
+  updateLandlordPaymentProfile,
+  getTenantPaymentDetails,
+  submitPayment,
+  getPendingVerifications,
+  verifyManualPayment,
+  rejectManualPayment,
   getPaymentHistory,
-  verifyPayment,
+  getLandlordSummary,
+  getAllPayments,
+  getAdminSummary,
 } from "../controllers/paymentController.js";
+
 import { verifyToken } from "../middleware/auth.js";
 import { authorizeRoles } from "../middleware/role.js";
 import { getPaymentStatus } from "../controllers/propertyController.js";
 
 const paymentRouter = Router();
 
-paymentRouter.post(
-  "/create-order",
-  verifyToken,
-  authorizeRoles("tenant"),
-  createOrder
-);
-
-paymentRouter.post(
-  "/verify",
-  verifyToken,
-  authorizeRoles("tenant"),
-  verifyPayment
-);
-
+// TENANT ROUTES
 paymentRouter.get(
   "/status",
   verifyToken,
@@ -42,12 +37,63 @@ paymentRouter.get(
 );
 
 paymentRouter.get(
+  "/tenant-payment-details",
+  verifyToken,
+  authorizeRoles("tenant"),
+  getTenantPaymentDetails
+);
+
+paymentRouter.post(
+  "/submit",
+  verifyToken,
+  authorizeRoles("tenant"),
+  submitPayment
+);
+
+// LANDLORD ROUTES
+paymentRouter.get(
+  "/payment-profile",
+  verifyToken,
+  authorizeRoles("landlord"),
+  getLandlordPaymentProfile
+);
+
+paymentRouter.put(
+  "/payment-profile",
+  verifyToken,
+  authorizeRoles("landlord"),
+  updateLandlordPaymentProfile
+);
+
+paymentRouter.get(
+  "/pending-verification",
+  verifyToken,
+  authorizeRoles("landlord"),
+  getPendingVerifications
+);
+
+paymentRouter.patch(
+  "/verify/:id",
+  verifyToken,
+  authorizeRoles("landlord"),
+  verifyManualPayment
+);
+
+paymentRouter.patch(
+  "/reject/:id",
+  verifyToken,
+  authorizeRoles("landlord"),
+  rejectManualPayment
+);
+
+paymentRouter.get(
   "/landlord-summary",
   verifyToken,
   authorizeRoles("landlord"),
   getLandlordSummary
 );
 
+// ADMIN ROUTES
 paymentRouter.get(
   "/all",
   verifyToken,
