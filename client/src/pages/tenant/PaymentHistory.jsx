@@ -9,11 +9,15 @@ import {
   AlertCircle,
   XCircle,
   RefreshCw,
+  Eye,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../../api/axios.js";
 
 const PaymentHistory = () => {
+  const navigate = useNavigate();
+
   const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -42,6 +46,16 @@ const PaymentHistory = () => {
     ["paid", "success", "completed"].includes(
       String(status || "").toLowerCase()
     );
+
+  // Open the receipt for the selected approved payment.
+  const handleViewReceipt = (payment) => {
+    if (!payment?._id || !isPaid(payment.status)) {
+      toast.error("Receipt is available only for approved payments");
+      return;
+    }
+
+    navigate(`/tenant/receipt?paymentId=${payment._id}`);
+  };
 
   const getStatusLabel = (status) => {
     switch (String(status || "").toLowerCase()) {
@@ -94,7 +108,6 @@ const PaymentHistory = () => {
     }
   };
 
-  // Only approved payments count as paid.
   const paidPayments = payments.filter((payment) =>
     isPaid(payment.status)
   );
@@ -324,6 +337,7 @@ const PaymentHistory = () => {
                         "Reference",
                         "Date",
                         "Status",
+                        "Receipt",
                       ].map((heading) => (
                         <th
                           key={heading}
@@ -382,12 +396,29 @@ const PaymentHistory = () => {
                               {getStatusLabel(payment.status)}
                             </span>
                           </td>
+
+                          <td className="px-5 py-3">
+                            {isPaid(payment.status) ? (
+                              <button
+                                type="button"
+                                onClick={() => handleViewReceipt(payment)}
+                                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#244B3C] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#19382C]"
+                              >
+                                <Eye size={14} />
+                                View Receipt
+                              </button>
+                            ) : (
+                              <span className="text-xs text-[#A0A79F]">
+                                Not available
+                              </span>
+                            )}
+                          </td>
                         </tr>
 
                         {payment.status === "rejected" &&
                           payment.rejectionReason && (
                             <tr className="bg-red-50/60">
-                              <td colSpan="6" className="px-5 py-3">
+                              <td colSpan="7" className="px-5 py-3">
                                 <div className="flex items-start gap-2 text-xs text-red-700">
                                   <AlertCircle
                                     size={15}
@@ -464,6 +495,17 @@ const PaymentHistory = () => {
                         </span>
                       </div>
                     </div>
+
+                    {isPaid(payment.status) && (
+                      <button
+                        type="button"
+                        onClick={() => handleViewReceipt(payment)}
+                        className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#244B3C] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#19382C]"
+                      >
+                        <Eye size={15} />
+                        View Payment Receipt
+                      </button>
+                    )}
 
                     {payment.status === "pending_verification" && (
                       <div className="mt-3 flex items-start gap-2 rounded-lg bg-[#FFF4DF] p-3 text-[11px] leading-5 text-[#8A682F]">
